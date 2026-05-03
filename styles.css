@@ -1,0 +1,171 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.876);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.intro-text {
+  text-align: center;
+  color: rgb(213, 166, 166);
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+/* MAIN SCENE */
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* BACKGROUND FULLSCREEN */
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* ALL OBJECTS */
+.scene img:not(.bg) {
+  position: absolute;
+  z-index: 2;
+}
+
+/* 🪟 WINDOW */
+.door {
+  position: absolute;
+  width: 27%;
+  top: 10%;
+  left: 56%;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.window {
+  width: 27%;
+  top: -12%;
+  left: 56%;
+  position: absolute;
+  z-index: 10;
+  cursor: pointer;
+}
+
+/* 🪑 SHELF */
+.shelf {
+  width: 45%;
+  bottom: -10%;
+  left: 8%;
+}
+
+.rug {
+  position: absolute;
+  width: 47%;
+  bottom: -15%;
+  left: 55%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+/* 🎵 MUSIC */
+.music {
+  width: 18%;
+  bottom: 20.3%;
+  left: 20%;
+}
+
+/* 🛋️ SOFA */
+.sofa {
+  width: 40%;
+  bottom: -15%;
+  right: 10%;
+}
+
+/* 📺 TV */
+.tv {
+  position: absolute;
+  width: 29%;
+  bottom: 16%;
+  left: 27%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+/* ☕ TABLE */
+.table {
+  width: 25%;
+  bottom: -7%;
+  left: 55%;
+  transform: translateX(-50%);
+}
+
+.flower {
+  position: absolute;
+  width: 35%;
+  bottom: -3%;
+  left: 15%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+/* 🐦 BIRD */
+.bird {
+  position: absolute;
+  width: 8%;
+  max-width: 80px;
+  top: 35%;
+  left: 72%;
+  cursor: grab;
+  z-index: 30;
+}
+
+.bird:active {
+  cursor: grabbing;
+}
+
+/* 🐦 BIRD IDLE ANIMATION */
+@keyframes birdFloat {
+  0%   { transform: translateY(0px) rotate(0deg); }
+  25%  { transform: translateY(-5px) rotate(2deg); }
+  75%  { transform: translateY(5px) rotate(-2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.bird-idle {
+  animation: birdFloat 2s ease-in-out infinite;
+}
+
+/* HINT */
+.hint {
+  position: absolute;
+  top: 10%;
+  left: 60%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 20;
+  cursor: pointer;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.hidden {
+  display: none !important;
+}
